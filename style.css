@@ -1,0 +1,224 @@
+/* Cabin is only the fallback for computers without Gill Sans (the PDF font) */
+@import url('https://fonts.googleapis.com/css2?family=Cabin:wght@400;700&display=swap');
+
+:root {
+    --ink: #000;
+    --text: #434343;
+    --muted: #555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 24px 12px;
+    background: #e9e9e9;
+    color: var(--text);
+    font: 11pt/1.4 "Gill Sans", "Gill Sans MT", Cabin, Arial, sans-serif;
+}
+
+/* A letter-size sheet, like the PDF page */
+.wrapper {
+    max-width: 8.5in;
+    margin: 0 auto;
+    padding: 0.7in 0.75in;
+    background: #fff;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Personal information ---------- */
+.main-block {
+    text-align: center;
+    color: var(--ink);
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+}
+
+/* ".name" is reused by other blocks, so it is scoped here */
+.main-block > .name {
+    color: var(--muted);
+    font-size: 35pt;
+    line-height: 1.15;
+}
+
+.main-block > .phone {
+    margin-top: 6pt;
+}
+
+.main-block > .about_me {
+    margin-top: 8pt;
+    color: var(--text);
+    font-size: 11pt;
+    font-weight: 700;
+    text-align: left;
+    /* keeps the line break written inside the JSON text */
+    white-space: pre-line;
+}
+
+/* ---------- Section titles ---------- */
+.block-head {
+    margin: 16pt 0 6pt;
+    color: var(--muted);
+    font-size: 16pt;
+    line-height: 1.2;
+    /* The HTML text is all capitals: lowercase it so small-caps can work */
+    text-transform: lowercase;
+    font-variant: small-caps;
+}
+
+.block-head::first-letter {
+    text-transform: uppercase;
+}
+
+/* ---------- Experiences ---------- */
+/* Data is oldest first, the PDF is newest first: flip it visually */
+.experiences-block {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+/* Keeps the title on top after the flip */
+.experiences-block > .block-head {
+    order: 1;
+}
+
+.experiences-block > div:not(.block-head) {
+    margin-bottom: 8pt;
+}
+
+.role,
+.projects-block > div > .name {
+    color: var(--ink);
+    font-size: 13pt;
+    font-weight: 700;
+}
+
+.company {
+    color: var(--ink);
+    font-size: 12pt;
+}
+
+/* The PDF does not show the job location */
+.at {
+    display: none;
+}
+
+.from_to {
+    margin: 3pt 0 5pt;
+    color: var(--muted);
+    font-size: 12pt;
+}
+
+/* Spans are turned into bullet points */
+.works > span {
+    display: list-item;
+    margin-left: 1.5em;
+}
+
+/* ---------- Projects ---------- */
+.projects-block .sub_information {
+    color: var(--muted);
+    font-size: 10pt;
+}
+
+.projects-block .works {
+    margin: 8pt 0 0 1.4em;
+}
+
+/* ---------- Awards (first list inside more-block) ---------- */
+/* The PDF shows the company above the award, the reverse of the HTML */
+.more-block > div:nth-child(2) > div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.more-block > div:nth-child(2) .sub_information {
+    color: var(--ink);
+    font-size: 13pt;
+    font-weight: 700;
+}
+
+.more-block > div:nth-child(2) .name {
+    display: list-item;
+    margin-left: 1.5em;
+}
+
+/* ---------- Education (second list inside more-block) ---------- */
+.more-block > div:nth-child(4) .name,
+.more-block > div:nth-child(4) .sub_information {
+    text-transform: lowercase;
+    font-variant: small-caps;
+}
+
+.more-block > div:nth-child(4) .name::first-letter,
+.more-block > div:nth-child(4) .sub_information::first-letter {
+    text-transform: uppercase;
+}
+
+.more-block > div:nth-child(4) .name {
+    margin-bottom: 3pt;
+    color: var(--ink);
+    font-size: 13pt;
+    font-weight: 700;
+}
+
+/* ---------- Skills and Languages ---------- */
+.skills-block > div:not(.block-head),
+.languages-block > div:not(.block-head) {
+    display: list-item;
+    margin-left: 1.5em;
+}
+
+.skills-block .name,
+.languages-block .name {
+    font-weight: 700;
+}
+
+/* ---------- Phone screens ---------- */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 0;
+    }
+
+    .wrapper {
+        padding: 24px 18px;
+    }
+
+    .main-block > .name {
+        font-size: 24pt;
+    }
+}
+
+/* ---------- Print / Save as PDF ---------- */
+@page {
+    size: letter;
+    margin: 0.6in 0.75in;
+}
+
+@media print {
+    body {
+        padding: 0;
+        background: none;
+    }
+
+    .wrapper {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    /* Avoids a title stranded at the bottom of a page */
+    .block-head,
+    .role,
+    .company,
+    .from_to {
+        break-after: avoid;
+    }
+
+    .works > span {
+        break-inside: avoid;
+    }
+}
